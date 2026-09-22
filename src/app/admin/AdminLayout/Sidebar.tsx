@@ -3,8 +3,8 @@ import Logout from "@/app/components/Logout/Logout";
 import { SidebarItem } from "@/app/constant";
 import Image from "next/image";
 // import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+
 
 import logo from "../../../../public/logo.png";
 import Link from "next/link";
@@ -44,41 +44,16 @@ const inventory = [
   },
 ];
 
-function WeaveStrip({ height = 8, opacity = 1 }) {
-  return (
-    <svg
-      width="100%"
-      height={height}
-      style={{ display: "block", opacity }}
-      preserveAspectRatio="none"
-    >
-      <defs>
-        <pattern
-          id="weavePattern"
-          width="16"
-          height={height}
-          patternUnits="userSpaceOnUse"
-        >
-          <rect width="8" height={height} fill="#B5542E" />
-          <rect x="8" width="8" height={height} fill="#8C4A2F" />
-        </pattern>
-      </defs>
-      <rect width="100%" height={height} fill="url(#weavePattern)" />
-    </svg>
-  );
-}
-const Sidebar = () => {
-  const pathname = usePathname();
-  const [page, setPage] = useState("overview");
-  const route = useRouter();
 
+const Sidebar = () => {
+ const pathname = usePathname();
   const lowStock = inventory?.filter((i) => i.stock <= i.reorder);
 
   return (
     <>
      
       <aside
-        className="dash-sidebar w-60 shrink-0 flex flex-col py-6 min-h-screen h-screen"
+        className="bg-amber-950 w-60 shrink-0 flex flex-col py-6 min-h-screen h-screen"
         style={{ color: "#EDE3D2" }}
       >
         <div className="px-6 flex items-center gap-3 mb-8">
@@ -103,20 +78,24 @@ const Sidebar = () => {
         </div>
 
         <nav className="flex flex-col gap-1 px-3">
-          {SidebarItem?.map(({ name, href, icon: Icon }) => (
-            <Link
+          {SidebarItem?.map(({ name, href, icon: Icon }) =>{
+            const active = pathname === href;
+            return(
+<Link
               href={href}
               key={name}
-              className={`nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left ${
-                page === name ? "active" : ""
+              className={`nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left capitalize hover:bg-amber-700 transition-all duration-500 ease-in-out ${
+                active  ? "bg-amber-600" : ""
               }`}
-              style={{ color: page === name ? "#FBF5EC" : "#C9BBA3" }}
+            
             >
               <Icon size={17} />
               {name}
             </Link>
+            )
             
-          ))}
+            
+})}
         </nav>
 
         <div

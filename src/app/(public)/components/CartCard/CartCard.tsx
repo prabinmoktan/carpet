@@ -27,7 +27,7 @@ const CartCard: React.FC<CartCardTypes> = ({
 }) => {
   return (
     <>
-      <div className="space-y-4   md:flex md:items-center md:justify-between md:gap-6 md:space-y-0  px-3 py-1">
+      <div className="space-y-4   md:flex md:items-center md:justify-between md:gap-6 md:space-y-0  hover:shadow-md border border-border bg-card  px-3 py-1  rounded-3xl">
         <a href="#" className=" shrink-0 md:order-1 flex-1">
          
           <OptimizedImage publicId={images} alt={title} width={150} height={200} />
@@ -58,14 +58,14 @@ const CartCard: React.FC<CartCardTypes> = ({
       
         <div className="flex items-center justify-between md:order-3 md:justify-end flex-1">
          
-          <div className="text-end md:order-4 md:w-36 flex gap-3">
+          <div className="text-end md:order-4 md:w-36 flex flex-col gap-3">
             {
                 price > finalPrice && (
 
                     <p className="line-through text-gray-500">QAR{price}</p>
                 )
             }
-            <p className="text-base font-bold text-gray-900 dark:text-white">
+            <p className=" font-bold font-serif text-primary text-lg dark:text-white">
               QAR{finalPrice}
             </p>
           </div>
