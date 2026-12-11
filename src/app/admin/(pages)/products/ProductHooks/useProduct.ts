@@ -17,6 +17,7 @@ export const useProduct = () => {
   
   const { data, isLoading, } = useGetProductsQuery(queryArgs,{refetchOnMountOrArgChange: true});
   
+  
 
   const [deleteProduct] = useDeleteProductMutation();
 

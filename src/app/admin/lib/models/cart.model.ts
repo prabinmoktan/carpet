@@ -1,6 +1,8 @@
 import mongoose, {  Schema, Types } from "mongoose";
 import User from "./user.model";
 import Product from "./product.model";
+import { SaleSnapshot } from "@/app/types";
+import { SaleSchema } from "./sale.model";
 
 export interface ICartItem {
   productId: Types.ObjectId;
@@ -9,6 +11,7 @@ export interface ICartItem {
   priceSnapshot: number;
   finalPriceSnapshot: number;
   quantity: number;
+  saleSnapshot?: SaleSnapshot;
 }
 
 export interface ICart {
@@ -47,6 +50,9 @@ const CartItemSchema = new Schema<ICartItem>(
       required: true,
       min: 1,
     },
+    saleSnapshot: {
+      type:SaleSchema
+    }
   },
   {
     _id: false,

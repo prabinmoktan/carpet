@@ -53,8 +53,8 @@ const Sidebar = () => {
     <>
      
       <aside
-        className="bg-amber-950 w-60 shrink-0 flex flex-col py-6 min-h-screen h-screen"
-        style={{ color: "#EDE3D2" }}
+        className=" w-60 shrink-0 flex flex-col py-6 min-h-screen h-screen"
+        style={{ color: "#EDE3D2", background: "#29241c" }}
       >
         <div className="px-6 flex items-center gap-3 mb-8">
           <div
@@ -78,24 +78,31 @@ const Sidebar = () => {
         </div>
 
         <nav className="flex flex-col gap-1 px-3">
-          {SidebarItem?.map(({ name, href, icon: Icon }) =>{
-            const active = pathname === href;
-            return(
-<Link
-              href={href}
-              key={name}
-              className={`nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left capitalize hover:bg-amber-700 transition-all duration-500 ease-in-out ${
-                active  ? "bg-amber-600" : ""
-              }`}
-            
-            >
-              <Icon size={17} />
-              {name}
-            </Link>
-            )
-            
-            
-})}
+          {SidebarItem?.map(({ title, items, }) =>(
+            items.map(({label,href, icon:Icon})=> {
+              {
+
+                const active = pathname === href;
+                return(
+    <Link
+                  href={href}
+                  key={label}
+                  className={`nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left capitalize hover:bg-amber-700 transition-all duration-500 ease-in-out ${
+                    active  ? "bg-amber-600" : ""
+                  }`}
+                
+                >
+                  <Icon size={17} />
+                  {label}
+                </Link>
+                )
+                
+                
+    }
+            })
+          )
+         
+)}
         </nav>
 
         <div

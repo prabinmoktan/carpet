@@ -14,7 +14,7 @@ interface CartItem {
   sale?: {
     startsAt: Date;
     endsAt: Date;
-    percentage: number;
+    discountPercent: number;
   };
   finalPrice?: number;
   quantity: number;

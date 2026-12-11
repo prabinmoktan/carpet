@@ -1,3 +1,9 @@
+export interface SaleSnapshot {
+  startsAt: string;
+  endsAt: string;
+  discountPercent: number;
+}
+
 export interface CartItem {
   productId: string;
   titleSnapshot: string;
@@ -5,6 +11,7 @@ export interface CartItem {
   priceSnapshot: number;
   quantity: number;
   finalPriceSnapshot: number;
+  saleSnapshot:SaleSnapshot;
 }
 
 export interface Cart {
@@ -32,12 +39,16 @@ export interface UpdateQuantityArgs {
 }
 
 export interface ServerCartItem {
+
+
   productId: string;
   titleSnapshot: string;
   imageSnapshot: string;
   priceSnapshot: number;
   quantity: number;
+  stock?: number;
   finalPriceSnapshot: number;
+  saleSnapshot?: SaleSnapshot;
 }
 
 export interface NormalizedCartItem {
@@ -49,4 +60,5 @@ export interface NormalizedCartItem {
   stock: number;
   quantity: number;
   category?: string;
+  sale?: SaleSnapshot;
 }

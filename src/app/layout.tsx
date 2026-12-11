@@ -8,7 +8,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import ReduxProvider from "./ReduxProvider";
 
-import { getAuthenticatedUser } from "./admin/lib/getAuthenticatedUser";
+// import { getAuthenticatedUser } from "./admin/lib/getAuthenticatedUser";
 import AuthLayout from "./AuthLayout";
 
 export const cormorantGaramond = Cormorant_Garamond({

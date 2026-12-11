@@ -5,9 +5,8 @@ import { stripe } from "@/app/admin/lib/stripe";
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
 
-//1. get user
-//2.if user not found thrown error (handle carfeully);
-
+// POST /api/checkout/create_payment
+// Creates a Stripe Checkout Session for the given cart items
 export const POST = async (req: NextRequest) => {
   await dbConnect();
   try {
@@ -18,16 +17,20 @@ export const POST = async (req: NextRequest) => {
         { status: 401 }
       );
     }
-    const { items } = await req.json();
+    
+    const body = await req.json();
+    const { items, currency = "qar" } = body;
+    
     if (!items || items.length === 0) {
       return NextResponse.json(
         { success: false, message: "No items provided" },
-        { status: 401 }
+        { status: 400 }
       );
     }
 
+    // Validate product IDs
     const invalidItems = items.find(
-      (item) => !mongoose.Types.ObjectId.isValid(item.productId)
+      (item: { productId: string }) => !mongoose.Types.ObjectId.isValid(item.productId)
     );
 
     if (invalidItems) {
@@ -36,12 +39,12 @@ export const POST = async (req: NextRequest) => {
           success: false,
           message: `Invalid product id: ${invalidItems.productId}`,
         },
-        { status: 401 }
+        { status: 400 }
       );
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const productIds = items.map(
-      (item: any) => new mongoose.Types.ObjectId(item.productId)
+      (item: { productId: string }) => new mongoose.Types.ObjectId(item.productId)
     );
 
     const products = await Product.find({ _id: { $in: productIds } });
@@ -52,61 +55,72 @@ export const POST = async (req: NextRequest) => {
       );
     }
 
-    //build stripe line items from server side product-data
-    //never trust price/title or product details sent from the client for a payment session
-
-    const line_items = items.map((item: any) => {
+    // Build Stripe line items from server-side product data
+    // Never trust price/title or product details sent from the client
+    const line_items = items.map((item: { productId: string; quantity: number }) => {
       const product = products.find((p) => p._id.toString() === item.productId);
       if (!product) {
         throw new Error(`Product ${item.productId} not found`);
       }
+      
+      const price = product.price;
+      const discountPercent = product.discountPercent || 0;
+      const finalPrice = price - (price * discountPercent) / 100;
+      
       return {
         price_data: {
-            currency: 'usd',
-            product_data: {
-                name: product.name
+          currency: currency.toLowerCase(),
+          product_data: {
+            name: product.title,
+            images: product.images?.[0] ? [product.images[0]] : [],
+            metadata: {
+              productId: product._id.toString(),
             },
-            unit_amount: Math.round(product.price * 100)
+          },
+          unit_amount: Math.round(finalPrice * 100), // Stripe expects amount in smallest currency unit
         },
-        quantity: item.quantity
-      }
+        quantity: item.quantity,
+      };
     });
 
-    const sessions = await stripe.checkout.sessions.create({
-      mode: "payment",
-      payment_method_types: ["stripe"],
-      line_items: line_items,
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
+    // Calculate total for metadata
+    const totalAmount = line_items.reduce(
+      (sum: number, item: { price_data: { unit_amount: number }; quantity: number }) => 
+        sum + item.price_data.unit_amount * item.quantity, 0
+    );
 
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      payment_method_types: ["card"],
+      line_items,
+      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout`,
       customer_creation: "always",
       billing_address_collection: "required",
       shipping_address_collection: {
-        allowed_countries: ["NP", "US",
-            "AE", // United Arab Emirates
-            "SA", // Saudi Arabia
-            "QA", // Qatar
-            "KW", // Kuwait
-            "BH", // Bahrain
-            "OM", // Oman
-            "JO", // Jordan
-            "IL", // Israel
-            "LB", // Lebanon
-            ],
+        allowed_countries: [
+          "NP", "US", "AE", "SA", "QA", "KW", "BH", "OM", "JO", "IL", "LB"
+        ],
       },
-
       metadata: {
-        orderId: order
+        userId: user.id,
+        totalAmount: String(totalAmount),
+        currency: currency.toUpperCase(),
         source: "website",
       },
+      // Pre-fill customer email if available
+      customer_email: user.email,
     });
 
     return NextResponse.json(
-      { success: true, sessionId: sessions.id, url: sessions.url },
+      { success: true, sessionId: session.id, url: session.url },
       { status: 200 }
     );
   } catch (error) {
-    console.log('stripe checkout error:',error)
-    return NextResponse.json({success: false,message: "checkout failed" }, {status: 500})
+    console.error("Stripe checkout error:", error);
+    return NextResponse.json(
+      { success: false, message: "Failed to create checkout session" },
+      { status: 500 }
+    );
   }
 };

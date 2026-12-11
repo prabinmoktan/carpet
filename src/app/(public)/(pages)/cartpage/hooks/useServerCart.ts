@@ -8,7 +8,7 @@ import {
 } from "@/app/services/cart.api";
 import { useDispatch, useSelector } from "react-redux";
 
-const useServerCart = () => {
+const   useServerCart = () => {
   const { data, isLoading } = useGetCartQuery(undefined);
   const [deleteItem] = useDeleteCartItemMutation();
   const [deleteCart] = useDeleteCartMutation();
@@ -32,6 +32,7 @@ const useServerCart = () => {
   };
   const clearCartItems = async () => {
     if (isServercart) {
+      console.log("1 run time ")
       await deleteCart().unwrap();
     } else {
       dispatch(clearCart());

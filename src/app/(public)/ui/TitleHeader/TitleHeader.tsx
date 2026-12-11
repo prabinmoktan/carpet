@@ -3,10 +3,11 @@ import React from 'react'
 import { motion } from "framer-motion";
 interface titleHeaderTypes{
     title: string;
+    className?: string;
 }
 
 
-const TitleHeader: React.FC<titleHeaderTypes> = ({title}) => {
+const TitleHeader: React.FC<titleHeaderTypes> = ({title, className = "text-4xl md:text-5xl font-light font-serif text-center capitalize"}) => {
   return (
     <>
     <motion.h1 
@@ -14,7 +15,7 @@ const TitleHeader: React.FC<titleHeaderTypes> = ({title}) => {
     whileInView={{opacity: 1, y:0}}
     transition={{duration: 0.6}}
     viewport={{once:false,margin: '-100px'}}
-className=' text-4xl md:text-5xl font-light font-serif text-center capitalize'>
+className={className}>
         {title}
     </motion.h1>
     </>

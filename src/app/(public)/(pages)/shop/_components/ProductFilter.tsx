@@ -45,7 +45,7 @@ const ProductFilter = () => {
         </p>
 
         {priceRanges?.map((range) => {
-          const isActive =
+          const onSale =
             activeMin === String(range.minPrice) &&
             activeMax === String(range.maxPrice);
 
@@ -61,7 +61,7 @@ const ProductFilter = () => {
               className={`w-full text-left px-4 py-3 rounded-2xl border 
                 transition-all duration-300 text-sm tracking-wide
                 ${
-                  isActive
+                  onSale
                     ? "bg-amber-500 text-white border-amber-500"
                     : "border-neutral-200 hover:bg-amber-500 hover:text-white"
                 }`}

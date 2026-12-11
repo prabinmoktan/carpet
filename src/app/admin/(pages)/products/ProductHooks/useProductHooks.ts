@@ -1,4 +1,4 @@
-import { useForm, useWatch, Watch } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import {
   useCreateProductMutation,
   useEditProductMutation,
@@ -7,7 +7,6 @@ import { ProductFormValues } from "@/app/admin/AdminType";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { productSchema } from "@/app/admin/AdminSchemas";
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export interface UseProductHookProps {
@@ -25,6 +24,8 @@ export const useProductHooks = ({
   const [updateProduct, { isLoading: isEditting }] = useEditProductMutation();
 
   const route = useRouter();
+
+  const sale = defaultValues?.sale;
   
 
   const hasSaleData = !!(
@@ -32,6 +33,8 @@ export const useProductHooks = ({
     defaultValues?.sale?.startsAt ||
     defaultValues?.sale?.endsAt
   );
+
+  console.log('hasSaleData==>', hasSaleData)
 
   const {
     handleSubmit,
@@ -55,25 +58,26 @@ export const useProductHooks = ({
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       images: defaultValues?.images || [],
-      sale: hasSaleData ? defaultValues?.sale : null,
-      isSale: defaultValues?.isSale ?? hasSaleData, // spread override
+      // sale: hasSaleData ? defaultValues?.sale : null,
+      onSale: !!sale,
       ...defaultValues,
     },
     resolver: zodResolver(productSchema),
-    // shouldUnregister: true
     mode: "onChange",
   });
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
-  const isSaleWatched = useWatch({ control, name: "isSale" });
+  const isSaleWatched = useWatch({ control, name: "onSale" });
+
   // Show sale fields if checkbox is on OR if defaultValues already has sale data
-  const sale =
+  const onSale =
     isSaleWatched ||
     !!(
       defaultValues?.sale?.discountPercent ||
       defaultValues?.sale?.startsAt ||
       defaultValues?.sale?.endsAt
     );
+    
 
   const onSubmit = async (data: ProductFormValues) => {
     try {
@@ -87,8 +91,12 @@ export const useProductHooks = ({
 
       formData.append("specs", JSON.stringify(data.specs));
 
-      if (data.isSale && data.sale) {
-        formData.append("sale", JSON.stringify(data.sale));
+      if (data.onSale && data.sale) {
+        formData.append("sale", JSON.stringify({
+          discountPercent: Number(data.sale.discountPercent),
+          startsAt: data.sale.startsAt,
+          endsAt: data.sale.endsAt,
+        }));
       }
 
       const existingImages: string[] = [];
@@ -114,6 +122,7 @@ export const useProductHooks = ({
       if (mode === "create") {
         response = await createProduct(formData).unwrap();
       }
+      console.log('data from update and create hooks===> ',data)
       if (mode === "edit") {
        
         if (!productId) {
@@ -141,7 +150,7 @@ export const useProductHooks = ({
     // @ts-ignore
     handleSubmit: handleSubmit(onSubmit, (errors)=>console.log("validators errors:", errors)),
     errors,
-    sale,
+    onSale,
     control,
     isLoading: isCreating || isEditting,
 

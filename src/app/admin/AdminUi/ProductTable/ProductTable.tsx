@@ -1,6 +1,8 @@
 "use client";
-import { SquarePen, Trash2 } from "lucide-react";
+import { Eye, FileSearchCorner, SlidersHorizontal,   Trash2  } from "lucide-react";
+
 import React, { ReactNode } from "react";
+
 
 export interface Column<T> {
   header: string;
@@ -22,9 +24,28 @@ const ProductTable = <T,>({
 }: DynamicTableProps<T>) => {
   return (
     <>
-      <div className="overflow-x-auto rounded-lg shadow">
-        <table className="min-w-full divide-y divide-gray-200 bg-white text-sm">
-          <thead className="bg-gray-100">
+      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="flex justify-between px-4 py-5 border-b border-accent">
+            <div>
+              <h1 className="font-bold text-sm">All Products </h1>
+            </div>
+            <div className="flex gap-5">
+              <div className="flex border rounded-md border-accent items-center">
+                <FileSearchCorner size={20} />
+                <input
+                  type="search"
+                  placeholder="Search Products..."
+                  className="w-56 border-none border-stone-300 bg-white py-1.5 pl-8 pr-3 text-sm focus:border-stone-900 focus:outline-none"
+                />
+              </div>
+              <div className="border-accent border  p-1 rounded-md flex gap-2 items-center">
+                <SlidersHorizontal size={20} />
+                <p className="font-semibold text-xs ">Filter</p>
+              </div>
+            </div>
+          </div>
+        <table className="w-full  text-left text-sm">
+          <thead className="border-b border-stone-200 text-stone-500 text-xs bg-stone-100">
             <tr>
               {columns?.map((col, i) => (
                 <th
@@ -39,7 +60,7 @@ const ProductTable = <T,>({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-stone-100">
             {data?.map((item, rowIndex) => (
               <tr key={rowIndex} className="hover:bg-gray-50">
                 {columns.map((col, colIndex) => {
@@ -54,7 +75,7 @@ const ProductTable = <T,>({
                   return (
                     <td
                       key={colIndex}
-                      className="px-4 py-3 text-gray-600 whitespace-nowrap"
+                      className="px-4 py-3"
                     >
                       {cellContent}
                     </td>
@@ -67,14 +88,14 @@ const ProductTable = <T,>({
                       className="p-1.5 rounded-md  transition-colors cursor-pointer"
                       aria-label="Edit"
                     >
-                      <SquarePen className="text-md" />
+                     <Eye size={18} />
                     </button>
                     <button
                       onClick={() => onDelete(item)}
                       className="p-1.5 rounded-md text-red-600 transition-colors cursor-pointer"
                       aria-label="Delete"
                     >
-                      <Trash2 className="text-md" />
+                      <Trash2 className="text-md" size={18}/>
                     </button>
                   </div>
                 </td>
@@ -93,6 +114,9 @@ const ProductTable = <T,>({
           </tbody>
         </table>
       </div>
+      
+       
+      
     </>
   );
 };

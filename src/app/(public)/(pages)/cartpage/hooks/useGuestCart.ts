@@ -7,7 +7,6 @@ import {
   selectTotalQuantity,
 } from "@/app/redux/slice/cart/cart.selector";
 import {  clearCart } from "@/app/redux/slice/cart/cart.slice";
-import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 const useGuestCart = () => {

@@ -51,11 +51,7 @@ export const checkoutDefaultValues: CheckoutFormValues = {
   },
 
   payment: {
-    method: "card",
-    cardHolder: "",
-    cardNumber: "",
-    expiryDate: "",
-    cvv: "",
+    method: "stripe",
   },
 
   order: {

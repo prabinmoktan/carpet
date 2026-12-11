@@ -1,31 +1,37 @@
 "use client";
+import { motion } from "framer-motion";
 
 const shimmer =
-  "animate-pulse bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 bg-[length:200%_100%]";
+  "animate-pulse bg-gradient-to-r from-stone-200 via-stone-300 to-stone-200 bg-[length:200%_100%]";
 
 const ProductSpecsSkeleton = () => {
   return (
-    <section className="bg-gray-100 p-4 rounded-xl">
-      
-      {/* Tab Header */}
-      <div className="flex justify-between bg-gray-200 rounded-lg px-2 py-1">
-        <div className={`h-6 w-full rounded ${shimmer}`} />
-        <div className={`h-6 w-full rounded ${shimmer}`} />
-        <div className={`h-6 w-full rounded ${shimmer}`} />
+    <section className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
+      {/* Tab Navigation */}
+      <div className="flex border-b border-stone-100">
+        <div className={`flex-1 flex items-center justify-center px-6 py-4 ${shimmer} rounded-tl-xl`} />
+        <div className={`flex-1 flex items-center justify-center px-6 py-4 ${shimmer}`} />
+        <div className={`flex-1 flex items-center justify-center px-6 py-4 ${shimmer} rounded-tr-xl`} />
       </div>
 
-      {/* Spec List */}
-      <ul className="flex flex-col gap-5 px-4 pt-4">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <li
-            key={i}
-            className="flex justify-between border-b border-gray-200 pb-3"
-          >
-            <div className={`h-4 w-24 rounded ${shimmer}`} />
-            <div className={`h-4 w-20 rounded ${shimmer}`} />
-          </li>
-        ))}
-      </ul>
+      {/* Tab Panels */}
+      <div className="p-6 md:p-8">
+        {/* Specs Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.05 * i }}
+              className="p-5 rounded-xl bg-stone-50 border border-stone-100"
+            >
+              <div className={`h-4 w-24 rounded ${shimmer} mb-2`} />
+              <div className={`h-6 w-32 rounded ${shimmer}`} />
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

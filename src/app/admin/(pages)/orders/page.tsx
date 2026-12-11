@@ -1,9 +1,15 @@
-import React from 'react'
+"use client";
 
-const page = () => {
+import OrderData from "./components/OrderData";
+
+const Page = () => {
   return (
-    <div>page</div>
-  )
-}
+    <>
+      <section className="flex flex-col px-5 py-2 gap-y-4">
+        <OrderData />
+      </section>
+    </>
+  );
+};
 
-export default page
+export default Page;

@@ -1,3 +1,4 @@
+import { startsAt, endsAt } from './../../utils/date';
 import { model, models, Schema } from "mongoose";
 import { ISale, SaleSchema } from "./sale.model";
 
@@ -7,6 +8,7 @@ import { generateSKU } from "../../utils/generateSKU";
 export type CarpetDocument = HydratedDocument<ICarpet>;
 
 export interface ICarpet {
+  __v?: number;
   title: string;
   category: string;
   price: number;
@@ -20,6 +22,7 @@ export interface ICarpet {
   stock: number;
   sale?: ISale;
   sku?: string;
+  onSale?: boolean;
   isLatest?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
@@ -93,22 +96,21 @@ ProductSchema.pre("save", async function () {
   }
 });
 
-ProductSchema.virtual("onSale").get(function () {
-  if (!this.sale) return false;
+ProductSchema.virtual("onSale").get(function (this: CarpetDocument) {
+  const s = this.sale;
+  if (!s?.discountPercent || !s?.startsAt || !s?.endsAt) return false;
   const now = Date.now();
 
-  return (
-    this.sale.discountPercent > 0 &&
-    now >= this.sale.startsAt.getTime() &&
-    now <= this.sale.endsAt.getTime()
-  );
+  return now>=s.startsAt.getTime() && now<= s.endsAt.getTime();
 });
 
-ProductSchema.virtual("finalPrice").get(function () {
-  if (!this.sale) {
-    return this.price;
-  }
-  return Math.round(this.price - (this.price * this.sale.discountPercent) / 100);
+ProductSchema.virtual("finalPrice").get(function (this: CarpetDocument) {
+  // ts-ignore
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const onSale = (this as any ).onSale as boolean;
+  if (!onSale || !this.sale) return this.price;
+  
+  return Math.round(this.price *(1 - this.sale.discountPercent/ 100) );
 });
 
 ProductSchema.set("toJSON", { virtuals: true });

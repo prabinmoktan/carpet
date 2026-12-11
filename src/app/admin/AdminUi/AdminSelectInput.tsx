@@ -35,9 +35,7 @@ const AdminSelectInput = forwardRef<HTMLSelectElement, SelectTypes>(
       
    
     ]; // ✅ Better label
-console.log('combinedOptions==>', combinedOptions)
-console.log('category==>', category)
-console.log('options==>', options)
+
     return (
       <div className={className}>
         <label className="text-sm font-medium dark:text-gray-200">
@@ -56,7 +54,7 @@ console.log('options==>', options)
           }`}
           {...rest}
         >
-         {category.map((option) => (
+         {options?.map((option) => (
             <option
 
               key={option.id}

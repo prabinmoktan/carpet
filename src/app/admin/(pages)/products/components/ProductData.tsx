@@ -1,7 +1,7 @@
 "use client";
 import ProductTable from "@/app/admin/AdminUi/ProductTable/ProductTable";
 import { ProductTableHeader } from "@/app/constant";
-import React  from "react";
+import React, { useState }  from "react";
 import AppModal from "@/app/components/AppModal/AppModal";
 import Pagination from "@/app/components/Pagination/Pagination";
 import { ProductFormValues } from "@/app/admin/AdminType";
@@ -21,6 +21,8 @@ const ProductData = () => {
     setOpen,
   } = useProduct();
 
+  const [selected, setSelected] = useState<ProductFormValues | null>()
+
   if(isLoading)return <TableSkeleton/>
 
 
@@ -30,7 +32,10 @@ const ProductData = () => {
         columns={ProductTableHeader}
         data={data?.response || []}
         onEdit={(product) => handleEdit(product)}
-        onDelete={(product: ProductFormValues) => handleDelete(product)}
+        onDelete={(product: ProductFormValues) => {
+          setSelected(product)
+          handleDelete(product)}
+        }
       />
       <div className="flex w-full justify-center mt-4">
         <Pagination
@@ -41,8 +46,12 @@ const ProductData = () => {
       </div>
       <AppModal
         open={open}
-        title={"Delete a Product"}
-        description={"Are you sure to delete this product?"}
+        title={"Delete Product?"}
+        description={
+          <>
+          Are you sure you want to delete <b className="capitalize">{selected?.title}</b>? This action can&apos;t be undone.
+          </>
+        }
         onCancel={() => setOpen(false)}
         onConfirm={() => confirmDelete()}
       />

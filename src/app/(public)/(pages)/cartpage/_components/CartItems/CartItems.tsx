@@ -10,8 +10,9 @@ const CartItems = () => {
   const { cart } = useGuestCart();
   const { items, isLoading } = useServerCart();
   const normalizeCartItem = normalizeServerCart(items)
-  console.log('normalizeCartItem', normalizeCartItem)
   const cartItem = cart.length ? cart : normalizeCartItem;
+  console.log('cart from normalizeCartItem cart', normalizeCartItem)
+  console.log('cartItem==>', cartItem)
 
   return (
     <>
@@ -27,6 +28,9 @@ const CartItems = () => {
             stock={item.stock as number}
             quantity={item.quantity}
             finalPrice={item.finalPrice as number}
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore
+            sale={item.sale}
           />
         ))}
         

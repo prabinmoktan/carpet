@@ -9,7 +9,7 @@ import emeraldPrayer from "../../public/emeraldPrayer.png";
 import creamPrayer from "../../public/creamPrayer.png";
 import pm4 from "../../public/pm4.png";
 
-import { LayoutDashboard } from "lucide-react";
+import { Award, Gem, Headphones, LayoutDashboard, RotateCcw, Shield, Truck, PackageCheck, BadgeCheck, ShieldCheck } from "lucide-react";
 import { Settings } from "lucide-react";
 import { Boxes } from "lucide-react";
 import { Mail } from "lucide-react";
@@ -18,11 +18,78 @@ import { ChartColumnDecreasing } from "lucide-react";
 import { Column } from "./admin/AdminUi/ProductTable/ProductTable";
 import { ProductFormValues } from "./admin/AdminType";
 import OptimizedImage from "./(public)/components/OptimizedImage/OptimizedImage";
+import {
+  
+  FileText,
+  Tag,
+
+  type LucideIcon,
+} from "lucide-react";
 
 import {
    ShoppingCart, Package, Users, BarChart3,
   
 } from "lucide-react";
+import AdminBadge from "./admin/AdminUi/AdminBadge/AdminBadge";
+
+export const qualityFeatures = [
+  {
+    icon: Gem,
+    label: "Premium Materials",
+    description:
+      "Only the finest wool, silk, and natural fibers sourced from trusted suppliers worldwide.",
+  },
+  {
+    icon: Award,
+    label: "Master Craftsmanship",
+    description:
+      "Every knot tied by artisans with 20+ years of experience in traditional weaving techniques.",
+  },
+  {
+    icon: Shield,
+    label: "Quality Guaranteed",
+    description:
+      "Rigorous 27-point inspection ensures every rug meets our exacting standards before shipping.",
+  },
+];
+
+ export const trustItems = [
+  {
+    icon: Truck,
+    title: "Free Worldwide Shipping",
+    description: "On orders over QAR 500",
+    accent: "from-amber-500 to-amber-600",
+    href: "/shipping",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Quality Assurance",
+    description: "Contact us if your item arrives damaged or incorrect.",
+    accent: "from-emerald-500 to-emerald-600",
+    href: "/quality-assurance",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Returns & Exchanges",
+    description: "See our eligibility requirements and return conditions.",
+    accent: "from-blue-500 to-blue-600",
+    href: "/returns-exchanges",
+  },
+  {
+    icon: PackageCheck,
+    title: "Secure Delivery",
+    description: "Carefully packaged and delivered to your door.",
+    accent: "from-amber-500 to-amber-600",
+    href: "/secure-delivery",
+  },
+  {
+    icon: Gem,
+    title: "Authenticity Certified",
+    description: "Every piece verified authentic",
+    accent: "from-amber-500 to-amber-600",
+    href: "/authenticity",
+  },
+];
 
 export const navItems = [
   { label: "Shop", href: "/shop" },
@@ -349,22 +416,22 @@ export const inspirationPosts = [
     excerpt:
       "How to choose the perfect rug for a minimalist aesthetic without compromising elegance.",
     content: `Minimalism is not about having an empty space—it's about intentionality. Every piece should serve a purpose and contribute to the overall harmony of your room. When it comes to rugs, minimalist design focuses on simplicity, quality, and functional beauty.
-  
+
   The Minimalist Rug Philosophy
   In minimalist design, a rug is more than decoration—it's a functional piece that defines space and adds warmth. Choose a single, high-quality rug rather than multiple pieces. A minimalist rug should have clean lines, a limited color palette, and exceptional craftsmanship.
-  
+
   Color Palettes for Minimalism
   Neutral colors dominate minimalist interiors. Think whites, grays, soft beiges, and muted taupes. These colors create a calm, cohesive backdrop that allows other quality pieces in your room to stand out. A neutral rug serves as the foundation upon which your minimalist design is built.
-  
+
   Pattern Considerations
   While minimalism often emphasizes solidity, subtle patterns can add interest without clutter. Geometric designs with limited color variations, natural textures, or tone-on-tone patterns work beautifully in minimalist spaces. The key is restraint—let the quality of materials and craftsmanship speak for itself.
-  
+
   Quality Over Quantity
   Invest in one exceptional rug rather than multiple mediocre pieces. Choose pure materials—wool, silk, or natural fibers—that age beautifully and improve with time. A quality minimalist rug becomes an anchor piece that elevates your entire interior.
-  
+
   Functional Space Definition
   In minimalist design, rugs serve the practical purpose of defining spaces and adding acoustic warmth. In an open floor plan, a well-chosen rug creates distinct zones without visual clutter. It grounds furniture arrangements and ties your room together.
-  
+
   The Beauty of Simplicity
   Minimalist design celebrates the beauty found in simplicity. Your rug doesn't need bold patterns or vibrant colors to be stunning. The right minimalist rug—with perfect proportions, quality materials, and subtle elegance—becomes a focal point through sheer refinement.`,
     category: "Design Tips",
@@ -373,20 +440,234 @@ export const inspirationPosts = [
     author: "David Minimalist",
     readTime: "5 min read",
   },
+  {
+    id: 7,
+    title: "The Art of Rug Layering: Master the Mix",
+    excerpt:
+      "Advanced techniques for combining multiple rugs to create depth, texture, and visual intrigue in any space.",
+    content: `Layering rugs is an art form that transforms ordinary spaces into extraordinary ones. When done thoughtfully, multiple rugs create a curated, lived-in look that adds personality and depth to your home. Here's how to master this sophisticated technique.
+
+  Foundation First
+  Start with a large, neutral base rug that anchors your space. This foundational piece should be substantial enough to ground your furniture—ideally extending beyond the front legs of sofas and chairs. Natural fibers like jute, sisal, or a flat-weave wool in a muted tone work beautifully as base layers.
+
+  The Accent Layer
+  Your top rug is where personality shines. Choose a smaller rug with pattern, color, or texture that contrasts with your base. A vintage Persian on natural jute, a geometric wool on flat-weave, or a sheepskin on Persian creates dynamic visual interest.
+
+  Scale and Proportion
+  The accent rug should be roughly 2/3 the size of your base rug or smaller. Too large and it loses the layered effect; too small and it looks like a bath mat. Position it slightly off-center for an organic, collected feel.
+
+  Texture Play
+  Mix high-pile with low-pile, smooth with nubby, flat-weave with plush. This tactile contrast invites touch and adds dimensionality that single rugs can't achieve. A shaggy Moroccan on smooth jute creates irresistible textural intrigue.
+
+  Color Coordination
+  Pull a color from your accent rug and repeat it in your space—throw pillows, artwork, or a vase. This creates cohesion while letting the layered rugs remain the star. The base rug stays neutral; the accent rug provides the palette.
+
+  Room-by-Room Guide
+  Living room: Large natural fiber base + Persian accent under coffee table. Bedroom: Neutral flat-weave under bed + sheepskin or small pattern rug bedside. Dining: Large jute + vintage runner centered on table.
+
+  Common Mistakes to Avoid
+  Don't layer more than two rugs (it looks cluttered). Avoid matching patterns that compete. Don't forget rug pads between layers for stability. Ensure doors can still open over layered height.
+
+  The Confidence to Mix
+  Layering rugs takes confidence, but the results are worth it. Start small—a sheepskin on your favorite chair, a runner layered in your entryway. Build confidence, then scale up. Your space will thank you for the depth and warmth.`,
+    category: "Design Tips",
+    date: "Jan 15, 2025",
+    image: "linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%)",
+    author: "Sophia Alvarez",
+    readTime: "8 min read",
+  },
+  {
+    id: 8,
+    title: "Persian vs. Turkish vs. Moroccan: Know Your Origins",
+    excerpt:
+      "A deep dive into the distinct characteristics, patterns, and cultural heritage of three iconic rug-making traditions.",
+    content: `Not all hand-knotted rugs are created equal. Understanding the unique characteristics of Persian, Turkish, and Moroccan rug traditions helps you choose pieces that resonate with your aesthetic and values. Each tradition carries centuries of cultural wisdom.
+
+  Persian Rugs: The Poetry of Knots
+  Persian rugs (from Iran) are renowned for their asymmetrical (Senneh) knot, allowing incredibly fine detail. They feature curvilinear designs—medallions, floral motifs, garden scenes—with remarkable precision. High knot counts (200-800+ KPSI) enable photorealistic patterns.
+
+  Color Palette: Rich reds, deep blues, ivory, sage green, gold. Natural dyes from madder, indigo, pomegranate, and walnut husks create colors that age beautifully.
+
+  Regional Styles: Tabriz (fine, pictorial), Isfahan (silk, intricate), Kashan (central medallion), Heriz (geometric, durable), Qashqai (tribal, nomadic).
+
+  Turkish Rugs: Geometry as Art
+  Turkish (Anatolian) rugs use the symmetrical (Ghiordes) knot, creating bold, geometric patterns. Double-knotted for exceptional durability. Designs feature octagons, diamonds, stars, and stylized florals with mathematical precision.
+
+  Color Palette: Warm reds, burnt orange, deep blues, cream, black. Natural dyes yield colors that deepen rather than fade.
+
+  Regional Styles: Hereke (silk, palace quality), Oushak (large-scale floral, soft palette), Kilim (flat-weave, tribal), Bergama (bold geometry, tribal).
+
+  Moroccan Rugs: Soul in Every Knot
+  Moroccan (Berber) rugs prioritize expression over perfection. Beni Ourain (High Atlas) feature ivory fields with black/brown diamond lattices. Azilal rugs burst with color and abstract symbolism. Boucherouite (rag rugs) transform textile scraps into vibrant tapestries.
+
+  Color Palette: Cream/ivory bases (Beni Ourain), explosive multicolor (Azilal), rainbow scraps (Boucherouite). Natural and recycled dyes.
+
+  Cultural Philosophy: Each pattern tells a story—protection from evil eye, fertility symbols, marriage wishes, tribal identity. Imperfections are intentional, representing human touch.
+
+  Choosing Your Tradition
+  Persian for formal elegance, intricate detail, investment value. Turkish for geometric boldness, durability, architectural harmony. Moroccan for texture, warmth, bohemian soul, modern versatility.
+
+  Authenticity Markers
+  Look for: Hand-knotted construction (check back for knot visibility), natural dyes (color variation, no bleeding), regional design authenticity, artisan signatures or workshop marks, certificate of origin.`,
+    category: "Cultural Heritage",
+    date: "Jan 8, 2025",
+    image: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    author: "Dr. Amira Hassan",
+    readTime: "10 min read",
+  },
+  {
+    id: 9,
+    title: "Rug Care 101: Extend the Life of Your Investment",
+    excerpt:
+      "Essential maintenance practices that keep your handcrafted rugs beautiful for generations.",
+    content: `A quality handcrafted rug is an investment that, with proper care, lasts for generations. These maintenance practices protect your investment and preserve the beauty of your rug for decades.
+
+  Daily Habits
+  Rotate your rug 180 degrees every 6 months for even wear and sun exposure. Vacuum gently with suction only (no beater bar) weekly for high-traffic areas, monthly for low-traffic. Spot-clean spills immediately—blot, don't rub.
+
+  Deep Cleaning Schedule
+  Professional cleaning every 2-3 years for wool, annually for silk. Choose cleaners experienced with hand-knotted rugs and natural dyes. Avoid steam cleaning, harsh chemicals, or machines that can damage fibers and dyes.
+
+  Stain Management
+  Water-based spills: Blot with clean white cloth, dilute with cold water, blot dry. Oil-based: Apply cornstarch/baking soda, let absorb, vacuum, then spot-clean with mild wool-safe detergent. Never use bleach, ammonia, or oxygen cleaners.
+
+  Storage Wisdom
+  Roll (never fold) with pile facing inward. Wrap in breathable cotton/muslin—never plastic. Store elevated, in climate-controlled space away from moisture and pests. Add cedar blocks for natural moth protection.
+
+  Damage Prevention
+  Use quality rug pads—prevents slipping, adds cushion, protects floor and rug backing. Avoid direct sunlight (UV degrades dyes and fibers). Keep away from heating vents and damp areas. Use furniture coasters under heavy pieces.
+
+  Professional Restoration
+  Fringe repair, edge binding, hole reweaving, color restoration—these specialized skills extend rug life. Address small issues before they become major problems. Find restorers who specialize in your rug's tradition.
+
+  Moth Prevention
+  Wool attracts moths. Regular vacuuming disrupts eggs. Cedar, lavender, or commercial deterrents help. Annual professional cleaning removes larvae. If you see webbing or bare spots, act immediately—moths spread fast.
+
+  The Payoff
+  Consistent care transforms your rug from a purchase into an heirloom. Well-maintained rugs appreciate in value, develop beautiful patina, and carry family memories across generations. The effort is small; the legacy is lasting.`,
+    category: "Care & Maintenance",
+    date: "Jan 1, 2025",
+    image: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+    author: "Roberto Martinez",
+    readTime: "7 min read",
+  },
+  {
+    id: 10,
+    title: "Color Trends 2025: What Designers Are Choosing",
+    excerpt:
+      "Forecasting the rug colors that will define interiors this year—from earthy warmth to bold statements.",
+    content: `Color trends reflect our collective mood. After years of cool grays and stark whites, 2025 embraces warmth, connection, and nature-inspired palettes. Here's what leading designers are specifying.
+
+  Terracotta Renaissance
+  Burnt clay, adobe, sun-baked earth—terracotta in all its variations is the color of the year. It grounds spaces with warmth, pairs beautifully with neutrals and greens, and works across styles from modern to traditional. A terracotta rug instantly ages a space with soul.
+
+  Sage & Moss Greens
+  Deepening the botanical trend, 2025's greens are complex—moss, sage, eucalyptus, olive. These sophisticated neutrals bring nature indoors, calm the nervous system, and complement wood tones beautifully. Green rugs are the new neutral.
+
+  Warm Neutrals: Beyond Greige
+  Creamy off-whites, mushroom, warm stone, sand, latte. These aren't flat beiges—they have undertones that shift with light. They create serene backdrops that let texture and form take center stage. The ultimate chameleon rugs.
+
+  Jewel Tone Accents
+  Sapphire, ruby, emerald, amethyst—but used strategically as accents, not full-room commitments. A sapphire medallion in a neutral Persian, ruby highlights in a Turkish kilim. Jewel tones add drama without overwhelming.
+
+  Monochromatic Depth
+  Tone-on-tone layering: different textures and saturations of the same hue. A cream flat-weave base + ivory Persian accent + off-white sheepskin. This sophisticated approach creates depth without color conflict.
+
+  Unexpected Pairings
+  Designers are breaking rules: terracotta + sage green, warm cream + deep indigo, mushroom + burnt orange. These combinations feel fresh because they echo natural landscapes—desert meets forest, earth meets sky.
+
+  What's Fading
+  Cool greys, stark whites, millennial pink, high-contrast black/white. These feel clinical rather than comforting in our current moment.
+
+  Choosing Your Trend
+  Trends inspire, but longevity matters. Ask: Will I love this in 5 years? Does it complement my existing pieces? Does it make me feel good in my space? The best trend is the one that feels like you.`,
+    category: "Color Theory",
+    date: "Dec 28, 2024",
+    image: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+    author: "Isabella Chen",
+    readTime: "6 min read",
+  },
+  {
+    id: 11,
+    title: "Sacred Spaces: Prayer Rugs & Spiritual Design",
+    excerpt:
+      "Exploring the intersection of faith, function, and beauty in prayer rug traditions.",
+    content: `Prayer rugs (sajjadah) represent one of the most profound expressions of rug-making as sacred art. Beyond their functional purpose, they embody centuries of spiritual practice, artistic tradition, and cultural identity.
+
+  Design Language of the Divine
+  The mihrab (arch/niche) is the central motif—indicating the direction of Mecca (qibla). This architectural element transforms the rug into a portable sacred space. Above the arch: lamps (divine light), trees of life (paradise), flowers (beauty of creation), geometric perfection (divine order).
+
+  Materials as Prayer
+  Wool, silk, cotton—each fiber chosen with intention. Silk prayer rugs for special occasions, wool for daily devotion. The tactile experience connects body to spirit during sujood (prostration). Natural dyes honor the purity of creation.
+
+  Regional Traditions
+  Turkish (Ottoman): Classical court elegance, floral sprays, candle motifs, pastel palettes on silk. Persian: Curvilinear arabesques, garden-of-paradise imagery, jewel tones. Caucasian: Bold geometry, stylized motifs, primary colors, tribal vitality. Central Asian: Small scale, repeating patterns, portable for nomadic devotion.
+
+  Symbolic Geometry
+  The arch creates a threshold—entering sacred space. Repeating patterns reflect infinite divine attributes. Odd-numbered repeats (3, 5, 7) symbolize divine oneness. Borders frame the sacred space, protecting the prayer within.
+
+  Contemporary Spiritual Design
+  Modern prayer rugs honor tradition while embracing contemporary aesthetics. Minimalist mihrabs, muted palettes, sustainable materials. The function remains; the form evolves with reverence.
+
+  Beyond the Rug
+  Prayer rug principles inform all sacred space design: orientation, separation from the mundane, beauty as devotion, portability of sacred space. A meditation corner, a yoga mat, a quiet reading nook—all benefit from this wisdom.
+
+  Respectful Appreciation
+  If you collect prayer rugs as art: understand their sacred purpose, display respectfully (never on floor in secular spaces), preserve their integrity, honor their spiritual lineage. These aren't decor—they're devotional objects.
+
+  Universal Design Lessons
+  Intentional orientation transforms any space. Beauty elevates daily practice. Portable sacredness travels with you. The intersection of function and transcendence creates design of lasting meaning.`,
+    category: "Cultural Heritage",
+    date: "Dec 20, 2024",
+    image: "linear-gradient(135deg, #43cea2 0%, #185a9d 100%)",
+    author: "Sheikh Omar Al-Rashid",
+    readTime: "9 min read",
+  },
+  {
+    id: 12,
+    title: "Small Space, Big Impact: Rug Strategies for Compact Living",
+    excerpt:
+      "Expert tips for using rugs to define, expand, and elevate small spaces without overwhelming them.",
+    content: `Living small doesn't mean thinking small. Strategic rug choices can visually expand rooms, define zones in open layouts, and add personality without clutter. Here's how to maximize impact in minimal square footage.
+
+  The Scale Rule
+  In small spaces, go bigger, not smaller. A rug that's too small chops up the floor visually, making rooms feel smaller. Choose a rug that accommodates all furniture legs—or at least front legs of major pieces. This unifies the space and creates continuity.
+
+  Light Colors Expand
+  Cream, ivory, warm white, pale sage—light rugs reflect light and visually push walls outward. They create an airy foundation that makes ceilings feel higher and rooms feel larger. Avoid dark, heavy patterns that visually shrink space.
+
+  Pattern Strategy
+  Large-scale patterns with plenty of negative space work better than busy small patterns. A single oversized medallion, wide stripes, or large geometric repeats create movement without visual clutter. The eye travels farther, perceiving more space.
+
+  Zoning Without Walls
+  In studio apartments or open plans, rugs define living, dining, sleeping zones without physical barriers. Different but coordinated rugs in each zone create flow while maintaining separation. A runner in the entry, a round rug under dining, a large rectangle in living—all in complementary tones.
+
+  Vertical Thinking
+  Runner rugs in narrow hallways, kitchens, bathrooms draw the eye linearly, elongating perceived space. Vertical stripes enhance this effect. Round rugs soften boxy rooms and create organic flow in tight corners.
+
+  Multi-Functional Rugs
+  Washable rugs for high-traffic small spaces. Reversible flat-weaves for seasonal flips. Low-pile for easy furniture movement. These practical choices keep small spaces flexible and fresh.
+
+  Furniture Leg Visibility
+  Keep some floor visible around the rug's edges (6-12 inches minimum). This frame of flooring creates the perception of boundaries and prevents the rug from feeling like wall-to-wall carpet.
+
+  Mirror & Light Amplification
+  Position rugs to catch and reflect natural light. Light-colored rugs near windows bounce light deeper into rooms. Mirrored furniture or decor on rugs amplifies this effect.
+
+  Budget-Friendly Impact
+  Large natural fiber rugs (jute, sisal) are affordable and expand space visually. Layer with smaller vintage/accent rugs for personality. This combo delivers high design impact at accessible price points.
+
+  The Psychology of Space
+  Small spaces that feel intentional and curated feel larger than cluttered large spaces. Your rug is the anchor—choose it thoughtfully, and your compact home will feel expansive in spirit.`,
+    category: "Design Tips",
+    date: "Dec 15, 2024",
+    image: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+    author: "Emma Nakamura",
+    readTime: "6 min read",
+  },
 ];
 
-// export function getInspirationById(id: number): InspirationPost | undefined {
-//   return inspirationPosts.find((post) => post.id === id);
-// }
 
-export const SidebarItem = [
-  { name: "dashboard", icon: LayoutDashboard, href: "/admin/dashboard" },
-  { name: "orders", icon: ShoppingCart, href: "/admin/orders" },
-  { name: "products", icon: Package, href: "/admin/products" },
-  { name: "inquiries", icon: Mail, href: "/admin/inquiry" },
-  { name: "analytics", icon: BarChart3  , href: "/admin/analytics" },
-  { name: "settings", icon: Settings, href: "/admin/settings" },
-];
 
 export const category = [{ name: "Select option", id: "none" },{ id: "prayer-mat", name: "prayer-mat" }];
 
@@ -411,7 +692,17 @@ export const ProductTableHeader: Column<ProductFormValues>[] = [
   },
   {
     header: "Title",
-    accessor: "title",
+    accessor: (item)=>(
+      <div className="flex flex-col">
+      <span className="font-medium text-gray-900 capitalize">
+        {item.title}
+      </span>
+
+      <span className="text-xs text-gray-500">
+        SKU: {item.sku}
+      </span>
+    </div>
+    )
   },
   // {
   //   header: "Category",
@@ -419,11 +710,28 @@ export const ProductTableHeader: Column<ProductFormValues>[] = [
   // },
   {
     header: "Price",
-    accessor: "price",
+    accessor: (item)=> (
+      <span>
+        {
+          (item.onSale === true) &&  (<p className="line-through text-xs bg-red-200 w-fit p-1 rounded-xl text-gray-400">QAR{item.price}</p>)
+        }
+        <p>
+
+        QAR {item.finalPrice}
+        </p>
+        </span>
+    ),
   },
   {
-    header: "Stock",
-    accessor: "stock",
+    header: "Inventory",
+    accessor: (item)=> {
+      if (item.stock < 2) return (<span>
+        <p>{item.stock} in stock
+          </p><AdminBadge title="Low stock" status="low" />
+        </span>);
+      if (item.stock <= 3) return <AdminBadge title={`Low · ${item.stock} left`} status="default" />;
+      return <span>{item.stock} in stock</span>;
+    },
   },
   // {
   //   header: "Description",
@@ -444,8 +752,12 @@ export const ProductTableHeader: Column<ProductFormValues>[] = [
   // },
   
   {
-    header: "On Sale",
-    accessor: (item) => (item?.sale?.isActive ? "Yes" : "No"),
+    header: "Sale",
+     accessor: (item) => {
+      if (item.onSale) return <AdminBadge title="Active" status="active" />;
+      if (item.sale) return <AdminBadge title="Scheduled" status="scheduled" />;
+      return <AdminBadge title="No sale" status="default" />;
+    },
   },
 ];
 
@@ -474,4 +786,35 @@ export const COUNTRIES = [
 export const combinedOptions = [
   {name: "Prayer-Mat", id: 1}
 ]
+
+
+
+type Item = { label: string; href: string; icon: LucideIcon; badgeKey?: "orders" };
+
+
+ export const SidebarItem: { title: string; items: Item[] }[] = [
+  {
+    title: "Workspace",
+    items: [
+      { label: "Overview", href: "/admin", icon: LayoutDashboard },
+      { label: "Products", href: "/admin/products", icon: Package },
+      { label: "Orders", href: "/admin/orders", icon: ShoppingCart, badgeKey: "orders" },
+      { label: "Customers", href: "/admin/customers", icon: Users },
+    ],
+  },
+  {
+    title: "Insights",
+    items: [
+      { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+      { label: "Reports", href: "/admin/reports", icon: FileText },
+    ],
+  },
+  {
+    title: "Manage",
+    items: [
+      { label: "Discounts", href: "/admin/discounts", icon: Tag },
+      { label: "Settings", href: "/admin/settings", icon: Settings },
+    ],
+  },
+];
 

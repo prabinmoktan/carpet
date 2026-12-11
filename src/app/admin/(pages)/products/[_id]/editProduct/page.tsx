@@ -11,6 +11,7 @@ interface PageProps {
 const page = async ({ params }: PageProps) => {
   const { _id } = await params;
   const product = await getProductById(_id);
+  console.log('product from edit page', product)
   
   if (!product) {
     return <div>Product not found</div>;

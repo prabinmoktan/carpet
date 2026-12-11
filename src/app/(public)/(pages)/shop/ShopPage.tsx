@@ -65,7 +65,7 @@ const Shop = () => {
                   name={product.title}
                   category={product.category}
                   price={product.price}
-                  finalPrice={product.finalPrice}
+                  finalPrice={product.finalPrice ?? product.price}
                   onClick={() => router.push(`/shop/${product._id}`)}
                 />
               ))

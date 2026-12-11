@@ -5,6 +5,7 @@ import { uploadOnCloudinary } from "@/app/admin/utils/cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
 import fs from "fs/promises";
+import { serializeProduct } from "@/app/admin/utils/serializeProduct";
 
 export const GET = async (
   req: Request,
@@ -20,10 +21,10 @@ export const GET = async (
         message: "invalid id/id is missing",
       });
     }
-    const product = await Product.findById(slug);
+    const product = await Product.findById(slug).select("-__v").lean();
 
     return NextResponse.json(
-      { success: true, message: "data fetched successfully", product },
+      { success: true, message: "Product fetched successfully", product:serializeProduct(product) },
       { status: 200 }
     );
   } catch (error) {
@@ -33,7 +34,7 @@ export const GET = async (
         message: "server error occured while  fetching data",
         error,
       },
-      { status: 500 }
+      { status: 404 }
     );
   }
 };
@@ -171,20 +172,28 @@ export const PATCH = async (
         : null,
       images: imagesUrl, // ✅ merged existing + new
     };
+    const { sale, ...fields } = body;
+
     //preventing dangerous fields from being modified
     // delete body._id;
     // delete body.createAt;
     // delete body.updatedAt;
 
+
+    const update = sale
+  ? { $set: { ...fields, sale } }
+  : { $set: fields, $unset: { sale: 1 } };
+
+
     //update only provided fields
     const updatedProduct = await Product.findByIdAndUpdate(
       slug,
-      { $set: body },
+    update,
       {
         new: true, //return updated doc
         runValidators: true, // run schema validation
       }
-    );
+    ).lean();
     
     if (!updatedProduct) {
       return NextResponse.json(

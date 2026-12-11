@@ -1,33 +1,24 @@
-import { ICarpet } from '../lib/models/product.model';
+import { ICarpet } from "../lib/models/product.model";
 
-export function getSaleState(product: ICarpet){
-    const now =  new Date();
-    if(!product.sale){
-        return{
-            onSale: false,
-            finalPrice: product.price,
-            discountAmount: 0
-        }
-    }
-    const {discountPercent, startsAt, endsAt} = product.sale;
+export function getSaleState(
+  product: Pick<ICarpet, "price" | "sale">,
+  now = new Date()
+) {
+  const noSale = { isActive: false, finalPrice: product.price, discountAmount: 0 };
 
-    const isActive = discountPercent > 0 && 
-    startsAt &&
-    endsAt &&
-    now >= new Date(startsAt) && 
-    now <= new Date(endsAt)
+  const { sale } = product;
+  if (!sale) return noSale;
 
-    if(!isActive){
-        return{
-            isActive: false,
-            finalPrice: product.price,
-            discountAmount: 0
-        }
-    }
-    const discountAmount = Math.round((product.price * discountPercent) / 100)
-    return {
-        isActive: true,
-        finalPrice: product.price - discountAmount,
-        discountAmount,
-      };
+  const { discountPercent, startsAt, endsAt } = sale;
+  const isActive =
+    discountPercent > 0 &&
+    !!startsAt &&
+    !!endsAt &&
+    now >= new Date(startsAt) &&
+    now <= new Date(endsAt);
+
+  if (!isActive) return noSale;
+
+  const discountAmount = Math.round((product.price * discountPercent) / 100);
+  return { isActive: true, finalPrice: product.price - discountAmount, discountAmount };
 }

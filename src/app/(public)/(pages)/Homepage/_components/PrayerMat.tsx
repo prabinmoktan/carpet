@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import React from "react";
 import TitleHeader from "../../../ui/TitleHeader/TitleHeader";
 import { prayerMats } from "@/app/constant";

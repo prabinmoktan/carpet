@@ -4,16 +4,17 @@ import { useGetProductsQuery, useDeleteProductMutation } from "../product.api";
 import { toast } from "sonner";
 import { ProductFormValues } from "@/app/admin/AdminType";
 import { is } from "zod/v4/locales";
+import { useProduct } from "./useProduct";
 
 export const GetProductHooks = () => {
-  const limit = 8;
+  // const limit = 8;
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const queryArgs = useMemo(() => ({ limit, page }), [limit, page]);
+  // const queryArgs = useMemo(() => ({ limit, page }), [limit, page]);
  
-  const { data, isLoading } = useGetProductsQuery(queryArgs,{refetchOnMountOrArgChange: true});
+  const { data, isLoading } = useProduct();
  
 
   const [deleteProduct] = useDeleteProductMutation();

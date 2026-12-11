@@ -5,9 +5,11 @@ import path from "path";
 import fs from "fs/promises";
 import Product from "@/app/admin/lib/models/product.model";
 import { generateSlug } from "../utils/slugify";
-import { getSaleState } from "@/app/admin/utils/getSaleState";
 import { requireAdmin } from "@/app/admin/lib/requireAdmin";
 import { generateSKU } from "@/app/admin/utils/generateSKU";
+import { serializeProduct } from "@/app/admin/utils/serializeProduct";
+
+const NEW_DAYS = 15;
 
 export const POST = async (req: NextRequest) => {
   await dbConnect();
@@ -190,23 +192,13 @@ export const GET = async (req: Request) => {
       .lean();
 
 
-    const response = products.map((product) => {
-      const saleDetails = getSaleState(product);
-      const NEW_DAYS = 15;
-      const isLatest =
-        !!product.createdAt &&
-        Date.now() - new Date(product.createdAt).getTime() <=
-          NEW_DAYS * 24 * 60 * 60 * 1000;
-      return {
-        ...product,
-        isLatest,
-        sale: {
-          ...product.sale,
-          isActive: saleDetails.isActive,
-        },
-        finalPrice: saleDetails.finalPrice,
-      };
-    });
+    const response = products.map((product) =>({
+        ...serializeProduct(product),
+        isLatest: !!product.createdAt && Date.now() - new Date(product.createdAt).getTime() <=
+        NEW_DAYS * 24 * 60 * 60 * 1000 
+     
+   
+    }));
 
     if (sort === "price_asc") {
       response.sort((a, b) => a.finalPrice - b.finalPrice);

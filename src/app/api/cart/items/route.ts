@@ -1,3 +1,4 @@
+import { startsAt, endsAt } from './../../../admin/utils/date';
 import { dbConnect } from "@/app/admin/lib/database/db";
 import { getAuthenticatedUser } from "@/app/admin/lib/getAuthenticatedUser";
 import { Cart } from "@/app/admin/lib/models/cart.model";
@@ -91,6 +92,13 @@ export const POST = async (req: NextRequest) => {
         priceSnapshot: product.price,
         finalPriceSnapshot,
         quantity: safeQuantity,
+        ...(product.sale && {
+          saleSnapshot: {
+            startsAt: product.sale.startsAt,
+            endsAt: product.sale.endsAt,
+            discountPercent: product.sale.discountPercent
+          }
+        })
       });
     }
 

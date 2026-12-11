@@ -9,7 +9,8 @@ export const normalizeServerCart = (
     images: item.imageSnapshot ? [item.imageSnapshot] : [],
     price: item.priceSnapshot,
     finalPrice: item?.finalPriceSnapshot,
-    stock: 0,
+    stock: item.stock ?? 0,
+    sale:item.saleSnapshot,
     quantity: item.quantity,
   }))
 };
